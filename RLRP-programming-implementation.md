@@ -80,7 +80,41 @@ In the following tables, each RLRP header is described in more detail, containin
 |------------------|-----------------------|-------------------------------------|-----------------------------|---------------------|--------------------------|
 | __Field Name:__  | TYPE                  | ID                                  | HOP_COUNT                   | SRC_IP              | DST_IP                   |
 | __Size, bits:__  | 4                     | 20                                  | 8                           | 32                  | 32                       |
-| __Description:__ | Type ID of the header | Unique packet ID of the data packet | Current traversed hop count | IPv4 source address | IPv4 destination address |
+| __Description:__ | Type ID of the header | Unique ID of the service message | Current traversed hop count | IPv4 source address | IPv4 destination address |
 
 ### RREQ6 Header format
+
+|                  |                       |                                     |                             |                     |                          |
+|------------------|-----------------------|-------------------------------------|-----------------------------|---------------------|--------------------------|
+| __Field Name:__  | TYPE                  | ID                                  | HOP_COUNT                   | SRC_IP              | DST_IP                   |
+| __Size, bits:__  | 4                     | 20                                  | 8                           | 128<sup>*</sup>     | 128<sup>*</sup>          |
+| __Description:__ | Type ID of the header | Unique ID of the service message | Current traversed hop count | IPv6 source address | IPv6 destination address |
+
+### RREP4 Header format
+
+|                  |                       |                                  |                             |                     |                          |
+|------------------|-----------------------|----------------------------------|-----------------------------|---------------------|--------------------------|
+| __Field Name:__  | TYPE                  | ID                               | HOP_COUNT                   | SRC_IP              | DST_IP                   |
+| __Size, bits:__  | 4                     | 20                               | 8                           | 32                  | 32                       |
+| __Description:__ | Type ID of the header | Unique ID of the service message | Current traversed hop count | IPv4 source address | IPv4 destination address |
+
+### RREP6 Header format
+
+|                  |                       |                                     |                             |                     |                          |
+|------------------|-----------------------|-------------------------------------|-----------------------------|---------------------|--------------------------|
+| __Field Name:__  | TYPE                  | ID                                  | HOP_COUNT                   | SRC_IP              | DST_IP                   |
+| __Size, bits:__  | 4                     | 20                                  | 8                           | 128<sup>*</sup>     | 128<sup>*</sup>          |
+| __Description:__ | Type ID of the header | Unique ID of the service message | Current traversed hop count | IPv6 source address | IPv6 destination address |
+
+<sup>*</sup> - in current implementation, the 128-bit fields are actually presented as sequences of four 32-bit CType structures (see `Messages.py` module for more details).
+
+### Hello Header format
+
+|                  |                       |                                           |                                           |                               |                          |                             |                             |                             |
+|------------------|-----------------------|-------------------------------------------|-------------------------------------------|-------------------------------|--------------------------|-----------------------------|-----------------------------|-----------------------------|
+| __Field Name:__  | TYPE                  | IPV4_COUNT                                | IPV6_COUNT                                | TX_COUNT                      | IPV4_ADDRESS             | IPV6_ADDRESS_1              | IPV6_ADDRESS_2              | IPV6_ADDRESS_3              |
+| __Size, bits:__  | 4                     | 1                                         | 2                                         | 25                            | 32                       | 128                         | 128                         | 128                         |
+| __Description:__ | Type ID of the header | Number of assigned IPv4 addresses (1 max) | Number of assigned IPv6 addresses (3 max) | Number of frame re-broadcasts | IPv4 address (if exists) | IPv6 address #1 (if exists) | IPv6 address #2 (if exists) | IPv6 address #3 (if exists) |
+
+_Important notice:_ Actual header size of **Hello Header** varies from 4 to 56 bytes, depending on the number of IPv4 and IPv6 addresses simultaneously assigned to a node's network interface.
 
