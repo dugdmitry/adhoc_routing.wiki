@@ -86,12 +86,16 @@ for each destination address:
 When a node, with a packet to a destination address, selects a “next hop node” from the list of its direct neighbors and sends the packet there, it then waits for an Acknowledgement (ACK) message from this neighbor, which contains some reward value for choosing this neighbor. There are three possible outcomes which can happen during this transmission phase:
 
 1. The data packet or the ACK is lost during the transmission:
-In this case, the sending node will not receive the ACK, so it will automatically assign some negative reward value for the chosen action. This is reasonable, because if the packet or the ACK are being constantly lost while being sent to the particular neighbor, this means that either the node has gone offline, or the node has gone out of the transmission range while moving, or the wireless link has become too unreliable (due to various reasons related to wireless transmission problems), or the node is too overloaded with incoming traffic.
-In any case, it makes sense to lower the probability of choosing this particular neighbor for transmitting this data packets with the given destination address. This is done by assigning a negative reward value to the corresponding entry in the route table.
+
+   In this case, the sending node will not receive the ACK, so it will automatically assign some negative reward value for the chosen action. This is reasonable, because if the packet or the ACK are being constantly lost while being sent to the particular neighbor, this means that either the node has gone offline, or the node has gone out of the transmission range while moving, or the wireless link has become too unreliable (due to various reasons related to wireless transmission problems), or the node is too overloaded with incoming traffic.
+
+   In any case, it makes sense to lower the probability of choosing this particular neighbor for transmitting this data packets with the given destination address. This is done by assigning a negative reward value to the corresponding entry in the route table.
 
 2. The ACK is received with low reward value:
-This means, that the neighbor which has received the data packet, does have a path to the destination, but this path is either not optimal in length (too many hops), or the further links quality is bad. So, the node will slowly decrease the estimation value for this particular choice in the long run, raising the probabilities of choosing the other neighbors.
+
+   This means, that the neighbor which has received the data packet, does have a path to the destination, but this path is either not optimal in length (too many hops), or the further links quality is bad. So, the node will slowly decrease the estimation value for this particular choice in the long run, raising the probabilities of choosing the other neighbors.
 
 3. The ACK is received with high reward value:
-If the received ACK contains high reward value, it means that this neighbor has a good path to the destination, so it might be preferred as a good forwarding decision. While sending the packets to such neighbor and getting back the ACKs with high rewards, the overall estimation value of this neighbor will increase in a long run, therefore, the probability of choosing this action will increase, providing a good data routing on this link.
+
+   If the received ACK contains high reward value, it means that this neighbor has a good path to the destination, so it might be preferred as a good forwarding decision. While sending the packets to such neighbor and getting back the ACKs with high rewards, the overall estimation value of this neighbor will increase in a long run, therefore, the probability of choosing this action will increase, providing a good data routing on this link.
 
