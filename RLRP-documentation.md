@@ -99,3 +99,87 @@ When a node, with a packet to a destination address, selects a “next hop node�
 
    If the received ACK contains high reward value, it means that this neighbor has a good path to the destination, so it might be preferred as a good forwarding decision. While sending the packets to such neighbor and getting back the ACKs with high rewards, the overall estimation value of this neighbor will increase in a long run, therefore, the probability of choosing this action will increase, providing a good data routing on this link.
 
+### Initial estimation values distribution
+
+Since the estimation values play an important role in a packet forwarding decision, an initial assigning procedure of those values becomes crucial. On a zero-stage, when a source node has no route information towards a destination node, its estimation values towards the destination address are set to 0. The available range of estimated values is defined as: [0, 100].
+
+Then, the “path discovery” procedure is triggered with RREQ/RREP messages broadcasts. While the messages are being propagated through the network, each node, which has received RREQ and RREP messages, updates the route table with the estimation values, calculated as:
+
+Qn = 100 / Nhops,											(1)
+
+where:
+
+Qn – estimation value for destination IP towards neighbor N;
+
+Nhops – number of hops a RREQ or RREP message has traversed from the source and destination node, respectively.
+
+Thus, when the path discovery procedure ends, all the nodes, including the source and the destination, have the updated estimation values towards the destination address as well as towards the source address. Considering the formula above, the estimation values are distributed based on the “hop distance” from the source/destination. In that way, shorter routes, initially, get a higher probability to be exploited. However, this situation can be changed during a packet transmission stage, since the shortest route is not always the optimal one in terms of packet loss ratio, delay, throughput, and so on. This network changes are being constantly monitored by the ACK messages feedback – the worse the link is, the lower selection probability it eventually gets.
+Here is a step-by-step example of the initial estimation values distribution, triggered from the RREQ broadcast, illustrated on the Fig.2:
+
+**Step 1:**
+
+The source node generates the RREQ towards the destination node and broadcasts it to its direct neighbors: nodes 2 and 5.
+
+Therefore, nodes 2 and 5 receive the RREQ and update their route table with the initial estimation values, according to the Formula (1):
+
+Node 2: {DST_IPNODE_1 : {MACNODE_1 : 100.0}}
+
+Node 5: {DST_IPNODE_1 : {MACNODE_1 : 100.0}}
+
+**Step 2:**
+
+After receiving and processing the RREQ, the nodes 2 and 5 broadcast them to their direct neighbors – nodes 1, 3 and 6.
+
+It is important to notice, that, starting from this step, the nodes in the network can receive several identical RREQ messages, since their next neighbors will broadcast them back, as it’s shown on the step 2 on Fig.2, where node 1 receives back the same RREQ from nodes 2 and 5. The other reason of receiving multiple identical RREQs (or RREPs) is that some nodes could have the same direct neighbors, as shown at the same Fig.2 on the step 2, where nodes 2 and 5 have one mutual direct node – the node 6.
+
+When a duplicate RREQ (or RREP) is received by a node for whatever the reason, the node drops the message without processing and broadcasting it any further, so the network is prevented from infinite overflowing with broadcast service messages.
+
+Thus, only the nodes 3 and 6 update their route table, according to the Formula (1):
+
+Node 3: {DST_IPNODE_1 : {MACNODE_2 : 50.0}}
+
+Node 6: {DST_IPNODE_1 : {MACNODE_2 : 50.0, MACNODE_5: 50.0}}
+
+**Step 3:**
+
+Nodes 3 and 6 broadcast the RREQ further. The nodes 4 and 7 update their route table this time:
+
+Node 4: {DST_IPNODE_1 : {MACNODE_3 : 33.3}}
+
+Node 7: {DST_IPNODE_1 : {MACNODE_3 : 33.3, MACNODE_6: 33.3}}
+
+**Step 4:**
+
+Finally, the destination node 8 receives the RREQ from nodes 4 and 7, so it updates its routing information as:
+
+Node 8: {DST_IPNODE_1 : {MACNODE_4 : 25.0, MACNODE_7: 25.0}}
+
+By completing the step 4, the RREQ broadcasting operation is finished. As a result, all the intermediate nodes, including the destination node, have obtained the corresponding routing information towards the source node IP address, by assigning the estimation values toward different neighbors.
+
+In order to finish the path discovery procedure, a destination node should broadcast the RREP back to the source node. This operation is identical to the RREQ broadcast operation, but in this case, the nodes will get the route to the destination node. In short, the updates will be propagated as this (the right side of Fig.2):
+
+**Step 1:**
+
+Node 4: {DST_IPNODE_8 : {MACNODE_8 : 100.0}}
+
+Node 7: {DST_IPNODE_8 : {MACNODE_8 : 100.0}}
+
+**Step 2:**
+
+Node 3: {DST_IPNODE_8 : {MACNODE_4 : 50.0, MACNODE_7: 50.0}}
+
+Node 6: {DST_IPNODE_8 : {MACNODE_7 : 50.0}}
+
+**Step 3:**
+
+Node 2: {DST_IPNODE_8 : {MACNODE_3 : 33.3, MACNODE_6: 33.3}}
+
+Node 5: {DST_IPNODE_8 : {MACNODE_6 : 33.3}}
+
+**Step 4:**
+
+Node 8: {DST_IPNODE_8 : {MACNODE_2 : 25.0, MACNODE_5: 25.0}}
+
+When the RREP reaches the source node, the path discovery procedure for this source-destination pair is finished. As a result, all intermediate nodes have obtained the routing information towards both source and destination nodes, so there is no need for future path discovery procedures aimed to this particular nodes as long as the network topology or wireless transmission conditions stay the same. Although, the network topology or the transmission conditions can dynamically change its properties during the data transmission, the RLRP should overcome such problems by dynamically adjusting the data routes, relying on the RL-like packet forwarding operation. This mechanism is explained in the next section.
+
+
