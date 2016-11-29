@@ -38,4 +38,36 @@ In a similar way, when a destination node eventually receives the RREQ, it broad
 
 Figure 2: RREQ and RREP message broadcast from the source and the destination node, respectively
 
+## Packet forwarding logic
+
+Packet forwarding logic in RLRP is based on the Reinforcement Learning [8, 9] technique of the Machine Learning. In general, it can be described as the following. There is an “agent” entity, which has some set of “actions” the agent can choose from. Each action is associated with some “estimation value” which basically tells the agent “how good is this action” if this action will be chosen/triggered. Those estimation values are being dynamically modified during the interaction process, when the agent chooses some action, and receives some “reward” from it. This reward value plays a crucial role, since it directly influences the corresponding estimation value of this action – in general, the lower the estimation value is, the lower the probability of choosing this action. This is the basis of the Reinforcement Learning approach, which is also often described as “N-armed bandit task”, as an application example. This application example is presented in the next section.
+
+### N-armed bandit task
+
+As a general and most frequent example, describing a logic behind the Reinforcement Learning, an “N-armed bandit” task is used. The “N-armed bandit” task establishes a goal to retrieve a maximal amount of reward from the N-armed bandit machine used in gambling houses, where the “N-arm” is some reasonable number of levers the machine can have (1, 2, 5, 10, etc. number of levers). A player can select one “arm” (lever) from all available ones and pull it, in order to get the winning points/reward. In R.Sutton’s “Reinforcement Learning: An Introduction” book [8], a “play” is defined as an event when the player pulls the lever, and the outcome of this event is defined as “reward”. So, the task is to maximize the expected total reward over some number of plays, or the action selections.
+
+As a maximization parameter, an “estimation value Q” is used, which, in general, is calculated as:
+
+Qk+1 = Qk + r * [ rk+1 - Qk ], where:
+
+Qk+1 – the expected estimation value for the action;
+
+Qk – the estimation value of this action on the last event;
+
+rk+1 – the reward value obtained;
+
+So, in the end, we end up with a set of available actions, and their corresponding estimation values. All of this can be represented as Python dictionary data structure:
+
+{A1 : Q1, … , An, Qn}, where:
+
+A – the available action (i.e., the lever number of the N-armed bandit);
+
+Q – current estimation value of this action;
+
+There are many “selection methods”, based on which, the action decision can be made. It can be a simple “greedy” method, which always selects an action with the maximal estimation value, or it could be some more sophisticated methods, based on some “spreading criteria” of the estimation values, such as Gibbs-Boltzmann distribution. Figure 3 shows a distribution of optimal selection ratio with e-greedy selection method over 1000 plays for 10-armed bandit, averaged by 2000 tasks.
+
+Nevertheless, the main logic of the Reinforcement Learning persists – there is an action which is being chosen from some sets of actions and there is a feedback in a form of reward on the chosen action, which modifies some selection criteria (estimation value) for this action in the future.
+
+![test](images/fig3.svg)
+
 
