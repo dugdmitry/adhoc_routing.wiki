@@ -34,6 +34,6 @@ Path discovery logic, used in RLRP, is based on “reactive” path discovery ap
 
 In a similar way, when a destination node eventually receives the RREQ, it broadcasts back a Route Reply (RREP) message through the network. In this case, again, all the intermediate nodes which take part in the RREP retransmission, update their route table with an actual information about the route to this destination node. Finally, when the originating (source) node receives the RREP, the entire network is already aware about the actual routes towards both the source node and the destination node. The path discovery procedure ends on this, and the corresponding “packet forwarding” phase can be initiated in order to transmit data packets from the upper application towards the destination address. This process is illustrated on Fig.2.
 
-![test](images/fig2.png)
+![RREQ/RREP message broadcast](images/fig2.png)
 
 
