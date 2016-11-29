@@ -179,7 +179,7 @@ When a node already has a route information to the given destination, or has jus
 
 ![Packet-ACK exchange](images/fig4.png)
 
-A generic scheme of a Packet-ACK exchange
+Figure 4: A generic scheme of a Packet-ACK exchange
 
 Such an exchange scheme causes a situation, when each ACK message contributes to an additional network load caused by service messages transmission and negatively affects an overall network performance for the data packets, especially in wireless transmission environment with high contention for radio resources. In order to minimize a negative effect from too many ACK transmissions, an “ACK delay timeout (DACK)” value has been introduced. This parameter reduces a number of ACKs to a single one for any number of packets, received within the DACK interval. So, if the packet data rate increases, the number of ACKs stays constant.
 
