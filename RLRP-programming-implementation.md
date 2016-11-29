@@ -37,3 +37,25 @@ Optionally, the RLRP ARQ link scheme can be enabled for the usual unicast data p
 Current implementation of ARQ provides a possibility to be applied for the specific types of unicast data packets by explicitly triggering the `ENABLE_ARQ` flag in the `conf.py` configuration file, as well as defining the data packet types to be processed by link ARQ in `ARQ_LIST` in a form:
 >{UDP/TCP: {port numbers}}
 
+## List of RLRP headers
+
+In this section, a list of all 10 currently implemented RLRP header types is presented, containing a format with each field description, header size and purpose. The programming implementation of the RLRP headers can be found in `Messages` module, where the messages (headers) are described as `Ctype` Python classes with pre-defined fields, depending on a message type.
+
+Table 1 contains a full list of the messages types.
+
+| Type ID                   | Header Name | Length, Bytes | Description |
+|  :---:                    |    :---:    |     :---:     |    :---:    |
+| 0 | Unicast Header        | 4           | Unicast data packet from the user   |
+| 1 | Broadcast Header      | 4           | Broadcast data packet from the user |
+| 2 | RREQ4 Header          | 12          | Route Request service message for IPv4 destination |
+| 3 | RREQ6 Header          | 36          | Route Request service message for IPv6 destination |
+| 4 | RREP4 Header          | 12          | Route Reply service message for IPv4 destination |
+| 5 | RREP6 Header          | 36          | Route Reply service message for IPv6 destination |
+| 6 | Hello Header          | 4 ~ 56      | Hello service message |
+| 7 | Ack Header            | 8           | ACK service message for reliable transmission |
+| 8 | Reward Header         | 8           | Reward service message |
+| 9 | Reliable Data Header  | 4           | Unicast data packet which is transmitted using ARQ |
+
+
+
+
