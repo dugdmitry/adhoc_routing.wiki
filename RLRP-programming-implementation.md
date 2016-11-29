@@ -41,7 +41,7 @@ Current implementation of ARQ provides a possibility to be applied for the speci
 
 In this section, a list of all 10 currently implemented RLRP header types is presented, containing a format with each field description, header size and purpose. The programming implementation of the RLRP headers can be found in `Messages` module, where the messages (headers) are described as `Ctype` Python classes with pre-defined fields, depending on a message type.
 
-Table 1 contains a full list of the messages types.
+Table 1 contains a full list of the messages types:
 
 | Type ID                   | Header Name | Length, Bytes | Description |
 |  :---:                    |    :---:    |     :---:     |    :---:    |
