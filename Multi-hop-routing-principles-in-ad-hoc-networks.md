@@ -18,6 +18,6 @@ are based on conventional “table-driven” routing techniques, when the inform
 The route update mechanism in proactive protocols becomes a challenging problem in the conditions of wireless ad hoc networks due to their specific features, such as power consumption restrictions, dynamic topology, noisy wireless environment. Thus, they are not widely used in ad hoc networks in their initial concept, however, a proper modifications of the proactive scheme have been realized in OLSR [4] and B.A.T.M.A.N. [5], so now they are most commonly used as the routing layer in ad hoc networks.
 Some well-known proactive protocols: DSDV [6], OLSR, B.A.T.M.A.N.
 
-* hybrid protocols
+* hybrid protocols:
 
 those protocols use both reactive and proactive techniques, depending an current transmission environment. Example of such protocols – HWMP [7], used in IEEE 802.11s MAC mesh standard.
