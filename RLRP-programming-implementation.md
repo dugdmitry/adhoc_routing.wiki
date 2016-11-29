@@ -3,6 +3,9 @@
 
 This section describes a programming implementation side of the RLRP routing scheme, including the service messages headers, their format and location in the IP stack, broadcast and unicast packet transmission operation, custom ARQ scheme for service and data packets, as well as a description of the main threads for receiving the data from the application and network interfaces.
 
+More detailed code-related documentation is available in Doxygen:
+>[https://dugdmitry.github.io/adhoc_routing/](https://dugdmitry.github.io/adhoc_routing/)
+
 ## Network interfaces
 
 The RLRP provides two network interfaces for communication with both local application (which generates UDP/TCP traffic into the ad hoc network) and physical network for communication with the neighboring ad hoc nodes.
