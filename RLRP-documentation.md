@@ -208,3 +208,22 @@ If the sender node receives the ACK within the TACK interval, it gets a reward v
 
 Otherwise, if the sender does not receive the ACK within the TACK interval, it considers a packet transmission as the failed one, and updates the estimation value towards this neighbor with negative reward.
 
+### Reward generation
+
+A mechanism of reward generation plays an important role in overall packet forwarding procedure, since it basically defines a degree of “flexibility” in the packet forwarding decisions. For example, if the reward values do not greatly vary between “good” and “bad” routes, the nodes will simply not use more optimal path most of the time, instead, there is a high probability, that the packets will go in the most inefficient way, causing more packet losses and delays. In the same way, if a reward with very small negative value will be generated after failing to receive the ACK message, the corresponding entry will decrease the estimation value for this route too slow, so the succeeding packets will likely to be sent and lost along the same route with higher probability.
+
+On the other side, if the reward values between “good” and “bad” actions will vary greatly, it will cause some “inflexibility” in route selection, since the route with very high value will be chosen most of the time, avoiding the other route possibilities, which could potentially be better in current situation. The same is with negative reward – if the negative reward will have large negative value, it will significantly affect and lower an estimation value of this route, which could be harmful in case of rare packet losses, occurring on the most optimal routes.
+
+Therefore, an optimal balance should be found between low and high rewards, as well as for the negative feedback in case of packet or ACK losses.
+
+In the current implementation of the RLRP, the reward value generation is done in the following way:
+
+– when a node receives a packet from the sending node, it calculates its average estimation value towards the destination address of the received packet, as:
+
+reward = Qavg = sum(QDST_IP) / Nvalues 								(3)
+
+– the calculated average estimation value Qavg, then, is being assigned and sent back to the sender in the ACK message;
+
+After receiving the ACK, the sender node, basically, gets a general information about “how good is this neighbor for such destination”, or “how good are the routes of this neighbor” towards the destination address. If the average estimation value is high, it means, that this neighbor is located closely to the destination, or it has many other good opportunities for forwarding the packet further. In contrast, if the average value is low, then either the neighbor is located farther from the destination, or it has too few forwarding opportunities for the given destination. In any case, the node, after receiving the ACK, updates its own route entry towards this neighbor with either high or low reward value.
+
+In case if a packet or an ACK is lost, the node should assign some negative reward value and update its route entry accordingly. Since the estimation values range from 0 to 100, the negative reward value is set as a constant and equal to -1.
