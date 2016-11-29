@@ -14,6 +14,7 @@ Some well-known reactive ad hoc routing protocols: DSR [2], AODV [3].
 * proactive or table-driven protocols:
 
 are based on conventional “table-driven” routing techniques, when the information about the routes from each node to all the possible destinations is gathered on-the fly during the data transmission. In this case, each node has its own routing table containing information about the paths from it to all the other nodes in the network. The global routing information is continuously being updated and exchanged between the nodes by broadcasting control packets to the network. Eventually, all nodes in the network obtain an actual global route table, so that a classical algorithms (Bellman-Ford, Dijkstra) from a graph theory can be used by a node to find a path to any possible destination in the network.
+
 The route update mechanism in proactive protocols becomes a challenging problem in the conditions of wireless ad hoc networks due to their specific features, such as power consumption restrictions, dynamic topology, noisy wireless environment. Thus, they are not widely used in ad hoc networks in their initial concept, however, a proper modifications of the proactive scheme have been realized in OLSR [4] and B.A.T.M.A.N. [5], so now they are most commonly used as the routing layer in ad hoc networks.
 Some well-known proactive protocols: DSDV [6], OLSR, B.A.T.M.A.N.
 
