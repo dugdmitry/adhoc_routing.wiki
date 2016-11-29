@@ -36,4 +36,6 @@ In a similar way, when a destination node eventually receives the RREQ, it broad
 
 ![RREQ/RREP message broadcast](images/fig2.png)
 
+Figure 2: RREQ and RREP message broadcast from the source and the destination node, respectively
+
 
