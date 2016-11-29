@@ -188,4 +188,23 @@ When a node already has a route information to the given destination, or has jus
 
 ![Packet-ACK exchange](images/fig4.png)
 
+A generic scheme of a Packet-ACK exchange
+
+Such an exchange scheme causes a situation, when each ACK message contributes to an additional network load caused by service messages transmission and negatively affects an overall network performance for the data packets, especially in wireless transmission environment with high contention for radio resources. In order to minimize a negative effect from too many ACK transmissions, an “ACK delay timeout (DACK)” value has been introduced. This parameter reduces a number of ACKs to a single one for any number of packets, received within the DACK interval. So, if the packet data rate increases, the number of ACKs stays constant.
+
+From the logic of the sender node, it sends the first packet towards the destination and waits for the ACK message. The waiting time is called “ACK delay timeout (TACK)” and is calculated as:
+
+TACK = RTTe + DACK + eps									(2)
+
+where:
+
+RTTe – expected Round Trip Time between sender and receiver;
+
+DACK – ACK delay timeout;
+
+eps – time correction value, which considers random delays occurring on L2 layer due to various reasons, such as: CSMA/CA timeouts, L2 ARQ retransmissions due to sporadic interference/collisions, and so on;
+
+If the sender node receives the ACK within the TACK interval, it gets a reward value from this ACK and updates a relevant estimation value for the corresponding neighbor.
+
+Otherwise, if the sender does not receive the ACK within the TACK interval, it considers a packet transmission as the failed one, and updates the estimation value towards this neighbor with negative reward.
 
