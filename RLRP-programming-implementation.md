@@ -56,6 +56,21 @@ Table 1 contains a full list of the messages types:
 | 8 | Reward Header         | 8           | Reward service message |
 | 9 | Reliable Data Header  | 4           | Unicast data packet which is transmitted using ARQ |
 
+In the following tables, each RLRP header is described in more detail, containing the structure of data fields with names, sizes and description.
 
+### Unicast Header format
 
+|                  |                       |                                     |                             |
+|------------------|-----------------------|-------------------------------------|-----------------------------|
+| __Field Name:__  | TYPE                  | ID                                  | HOP_COUNT                   |
+| __Size, bits:__  | 4                     | 20                                  | 8                           |
+| __Description:__ | Type ID of the header | Unique packet ID of the data packet | Current traversed hop count |
+
+### Broadcast Header format
+
+|                  |                       |                                     |                                           |
+|------------------|-----------------------|-------------------------------------|-------------------------------------------|
+| __Field Name:__  | TYPE                  | ID                                  | BROADCAST_TTL                             |
+| __Size, bits:__  | 4                     | 20                                  | 8                                         |
+| __Description:__ | Type ID of the header | Unique packet ID of the data packet | Current TTL value of the broadcast packet |
 
