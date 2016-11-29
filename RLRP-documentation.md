@@ -27,3 +27,10 @@ DST_ADDRESS_1: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
 DST_ADDRESS_N: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
 
 Path discovery and packet forwarding logic used in RLRP are described in more detail in subsequent sections.
+
+## Path discovery logic
+
+Path discovery logic, used in RLRP, is based on “reactive” path discovery approach (see [Related Work](https://github.com/dugdmitry/adhoc_routing/wiki/Multi-hop-routing-principles-in-ad-hoc-networks) page), which is triggered when a node has no information about a route to destination, or such information has gone from the actual state (e.g., route expiry timeout has been reached). The node broadcasts a Route Request (RREQ) message to its direct neighbors, and the neighbors re-broadcast this RREQ further into the network. This broadcast technique is often called “flooding”, since the RREQ is basically being forwarded to every node in a network, until either the broadcast TTL (time-to-live) counter is reached, or a duplicate RREQ is received by a node which has already sent this RREQ previously. In such a way, every node in the network, which took part in the RREQ retransmission, update its own routing table with an actual information about the route towards the RREQ’s source address (to the address of the originating node).
+
+In a similar way, when a destination node eventually receives the RREQ, it broadcasts back a Route Reply (RREP) message through the network. In this case, again, all the intermediate nodes which take part in the RREP retransmission, update their route table with an actual information about the route to this destination node. Finally, when the originating (source) node receives the RREP, the entire network is already aware about the actual routes towards both the source node and the destination node. The path discovery procedure ends on this, and the corresponding “packet forwarding” phase can be initiated in order to transmit data packets from the upper application towards the destination address. This process is illustrated on Fig.2.
+
