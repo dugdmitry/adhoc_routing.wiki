@@ -68,7 +68,7 @@ There are many “selection methods”, based on which, the action decision can 
 
 Nevertheless, the main logic of the Reinforcement Learning persists – there is an action which is being chosen from some sets of actions and there is a feedback in a form of reward on the chosen action, which modifies some selection criteria (estimation value) for this action in the future.
 
-![testest](images/fig3_new.png)
+![e-greedy method performance](images/fig3_new.png)
 
 Figure 3: Average performance of e-greedy action-value methods on the 10-armed testbed. These data are averages over 2000 tasks
 
@@ -181,5 +181,11 @@ Node 5: {DST_IPNODE_8 : {MACNODE_6 : 33.3}}
 Node 8: {DST_IPNODE_8 : {MACNODE_2 : 25.0, MACNODE_5: 25.0}}
 
 When the RREP reaches the source node, the path discovery procedure for this source-destination pair is finished. As a result, all intermediate nodes have obtained the routing information towards both source and destination nodes, so there is no need for future path discovery procedures aimed to this particular nodes as long as the network topology or wireless transmission conditions stay the same. Although, the network topology or the transmission conditions can dynamically change its properties during the data transmission, the RLRP should overcome such problems by dynamically adjusting the data routes, relying on the RL-like packet forwarding operation. This mechanism is explained in the next section.
+
+### Estimation values updates via ACK feedback
+
+When a node already has a route information to the given destination, or has just obtained it from the recent path discovery procedure, it should decide and select a next-hop node (from its list of direct neighbors) where a packet will be sent to. This decision, as it has been described earlier, depends on current estimation values (weights) of the direct neighbors towards the given destination. When a next-hop node is selected and the packet is sent to it, the sending node then waits for the corresponding ACK message, which contains meta-information about the received packet, and the reward value for choosing this neighbor. A general “packet-ACK” exchange process is shown on Fig.4.
+
+![Packet-ACK exchange](images/fig4.png)
 
 
