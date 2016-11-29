@@ -82,3 +82,5 @@ In the following tables, each RLRP header is described in more detail, containin
 | __Size, bits:__  | 4                     | 20                                  | 8                           | 32                  | 32                       |
 | __Description:__ | Type ID of the header | Unique packet ID of the data packet | Current traversed hop count | IPv4 source address | IPv4 destination address |
 
+### RREQ6 Header format
+
