@@ -11,11 +11,11 @@ This “packet forwarding” mode has completely novel approach, which is differ
 
 Unlike the traditional ad hoc routing protocols, the RLRP has a different concept of a routing table. The routing table here contains all possible direct neighbors (actions) to the given destination address and their corresponding “weights”, which define probabilities of choosing this particular neighbor direction. The entries in such route table are represented as:
 
-DST_ADDRESS_1: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
+> DST_ADDRESS_1: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
 
-............................................................................................................
+> ............................................................................................................
 
-DST_ADDRESS_N: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
+> DST_ADDRESS_N: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
 
 Path discovery and packet forwarding logic used in RLRP are described in more detail in subsequent sections.
 
