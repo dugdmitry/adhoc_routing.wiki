@@ -68,6 +68,5 @@ There are many “selection methods”, based on which, the action decision can 
 
 Nevertheless, the main logic of the Reinforcement Learning persists – there is an action which is being chosen from some sets of actions and there is a feedback in a form of reward on the chosen action, which modifies some selection criteria (estimation value) for this action in the future.
 
-![test](images/fig3_new.png)
-
+![testest](images/fig3_new.png)
 
