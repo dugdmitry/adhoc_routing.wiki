@@ -11,11 +11,11 @@ This “packet forwarding” mode has completely novel approach, which is differ
 
 Unlike the traditional ad hoc routing protocols, the RLRP has a different concept of a routing table. The routing table here contains all possible direct neighbors (actions) to the given destination address and their corresponding “weights”, which define probabilities of choosing this particular neighbor direction. The entries in such route table are represented as:
 
-DST_ADDRESS_1: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
+> DST_ADDRESS_1: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
 
-............................................................................................................
+> ............................................................................................................
 
-DST_ADDRESS_N: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
+> DST_ADDRESS_N: {NEIGHBOR_1 : w_1, …, NEIGHBOR_n : w_n}
 
 Path discovery and packet forwarding logic used in RLRP are described in more detail in subsequent sections.
 
@@ -179,7 +179,7 @@ When a node already has a route information to the given destination, or has jus
 
 ![Packet-ACK exchange](images/fig4.png)
 
-A generic scheme of a Packet-ACK exchange
+Figure 4: A generic scheme of a Packet-ACK exchange
 
 Such an exchange scheme causes a situation, when each ACK message contributes to an additional network load caused by service messages transmission and negatively affects an overall network performance for the data packets, especially in wireless transmission environment with high contention for radio resources. In order to minimize a negative effect from too many ACK transmissions, an “ACK delay timeout (DACK)” value has been introduced. This parameter reduces a number of ACKs to a single one for any number of packets, received within the DACK interval. So, if the packet data rate increases, the number of ACKs stays constant.
 
