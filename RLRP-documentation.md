@@ -68,7 +68,7 @@ There are many “selection methods”, based on which, the action decision can 
 
 Nevertheless, the main logic of the Reinforcement Learning persists – there is an action which is being chosen from some sets of actions and there is a feedback in a form of reward on the chosen action, which modifies some selection criteria (estimation value) for this action in the future.
 
-![testest](images/fig3_new.png)
+![e-greedy method performance](images/fig3_new.png)
 
 Figure 3: Average performance of e-greedy action-value methods on the 10-armed testbed. These data are averages over 2000 tasks
 
@@ -182,4 +182,48 @@ Node 8: {DST_IPNODE_8 : {MACNODE_2 : 25.0, MACNODE_5: 25.0}}
 
 When the RREP reaches the source node, the path discovery procedure for this source-destination pair is finished. As a result, all intermediate nodes have obtained the routing information towards both source and destination nodes, so there is no need for future path discovery procedures aimed to this particular nodes as long as the network topology or wireless transmission conditions stay the same. Although, the network topology or the transmission conditions can dynamically change its properties during the data transmission, the RLRP should overcome such problems by dynamically adjusting the data routes, relying on the RL-like packet forwarding operation. This mechanism is explained in the next section.
 
+### Estimation values updates via ACK feedback
 
+When a node already has a route information to the given destination, or has just obtained it from the recent path discovery procedure, it should decide and select a next-hop node (from its list of direct neighbors) where a packet will be sent to. This decision, as it has been described earlier, depends on current estimation values (weights) of the direct neighbors towards the given destination. When a next-hop node is selected and the packet is sent to it, the sending node then waits for the corresponding ACK message, which contains meta-information about the received packet, and the reward value for choosing this neighbor. A general “packet-ACK” exchange process is shown on Fig.4.
+
+![Packet-ACK exchange](images/fig4.png)
+
+A generic scheme of a Packet-ACK exchange
+
+Such an exchange scheme causes a situation, when each ACK message contributes to an additional network load caused by service messages transmission and negatively affects an overall network performance for the data packets, especially in wireless transmission environment with high contention for radio resources. In order to minimize a negative effect from too many ACK transmissions, an “ACK delay timeout (DACK)” value has been introduced. This parameter reduces a number of ACKs to a single one for any number of packets, received within the DACK interval. So, if the packet data rate increases, the number of ACKs stays constant.
+
+From the logic of the sender node, it sends the first packet towards the destination and waits for the ACK message. The waiting time is called “ACK delay timeout (TACK)” and is calculated as:
+
+TACK = RTTe + DACK + eps									(2)
+
+where:
+
+RTTe – expected Round Trip Time between sender and receiver;
+
+DACK – ACK delay timeout;
+
+eps – time correction value, which considers random delays occurring on L2 layer due to various reasons, such as: CSMA/CA timeouts, L2 ARQ retransmissions due to sporadic interference/collisions, and so on;
+
+If the sender node receives the ACK within the TACK interval, it gets a reward value from this ACK and updates a relevant estimation value for the corresponding neighbor.
+
+Otherwise, if the sender does not receive the ACK within the TACK interval, it considers a packet transmission as the failed one, and updates the estimation value towards this neighbor with negative reward.
+
+### Reward generation
+
+A mechanism of reward generation plays an important role in overall packet forwarding procedure, since it basically defines a degree of “flexibility” in the packet forwarding decisions. For example, if the reward values do not greatly vary between “good” and “bad” routes, the nodes will simply not use more optimal path most of the time, instead, there is a high probability, that the packets will go in the most inefficient way, causing more packet losses and delays. In the same way, if a reward with very small negative value will be generated after failing to receive the ACK message, the corresponding entry will decrease the estimation value for this route too slow, so the succeeding packets will likely to be sent and lost along the same route with higher probability.
+
+On the other side, if the reward values between “good” and “bad” actions will vary greatly, it will cause some “inflexibility” in route selection, since the route with very high value will be chosen most of the time, avoiding the other route possibilities, which could potentially be better in current situation. The same is with negative reward – if the negative reward will have large negative value, it will significantly affect and lower an estimation value of this route, which could be harmful in case of rare packet losses, occurring on the most optimal routes.
+
+Therefore, an optimal balance should be found between low and high rewards, as well as for the negative feedback in case of packet or ACK losses.
+
+In the current implementation of the RLRP, the reward value generation is done in the following way:
+
+– when a node receives a packet from the sending node, it calculates its average estimation value towards the destination address of the received packet, as:
+
+reward = Qavg = sum(QDST_IP) / Nvalues 								(3)
+
+– the calculated average estimation value Qavg, then, is being assigned and sent back to the sender in the ACK message;
+
+After receiving the ACK, the sender node, basically, gets a general information about “how good is this neighbor for such destination”, or “how good are the routes of this neighbor” towards the destination address. If the average estimation value is high, it means, that this neighbor is located closely to the destination, or it has many other good opportunities for forwarding the packet further. In contrast, if the average value is low, then either the neighbor is located farther from the destination, or it has too few forwarding opportunities for the given destination. In any case, the node, after receiving the ACK, updates its own route entry towards this neighbor with either high or low reward value.
+
+In case if a packet or an ACK is lost, the node should assign some negative reward value and update its route entry accordingly. Since the estimation values range from 0 to 100, the negative reward value is set as a constant and equal to -1.
