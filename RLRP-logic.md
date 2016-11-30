@@ -39,17 +39,17 @@ As a general and most frequent example, describing a logic behind the Reinforcem
 
 As a maximization parameter, an “estimation value Q” is used, which, in general, is calculated as:
 
-Qk+1 = Qk + r * [ rk+1 - Qk ], where:
+Q<sub>k+1</sub> = Q<sub>k</sub> + α * [ r<sub>k+1</sub> - Q<sub>k</sub> ], where:
 
-Qk+1 – the expected estimation value for the action;
+Q<sub>k+1</sub> – the expected estimation value for the action;
 
-Qk – the estimation value of this action on the last event;
+Q<sub>k</sub> – the estimation value of this action on the last event;
 
-rk+1 – the reward value obtained;
+r<sub>k+1</sub> – the reward value obtained;
 
 So, in the end, we end up with a set of available actions, and their corresponding estimation values. All of this can be represented as Python dictionary data structure:
 
-{A1 : Q1, … , An, Qn}, where:
+{A<sub>1</sub> : Q<sub>1</sub>, … , A<sub>n</sub>, Q<sub>n</sub>}, where:
 
 A – the available action (i.e., the lever number of the N-armed bandit);
 
@@ -96,13 +96,13 @@ Since the estimation values play an important role in a packet forwarding decisi
 
 Then, the “path discovery” procedure is triggered with RREQ/RREP messages broadcasts. While the messages are being propagated through the network, each node, which has received RREQ and RREP messages, updates the route table with the estimation values, calculated as:
 
-Qn = 100 / Nhops,											(1)
+Q<sub>n</sub> = 100 / N<sub>hops</sub>                                                               (1),
 
 where:
 
-Qn – estimation value for destination IP towards neighbor N;
+Q<sub>n</sub> – estimation value for destination IP towards neighbor N;
 
-Nhops – number of hops a RREQ or RREP message has traversed from the source and destination node, respectively.
+N<sub>hops</sub> – number of hops a RREQ or RREP message has traversed from the source and destination node, respectively.
 
 Thus, when the path discovery procedure ends, all the nodes, including the source and the destination, have the updated estimation values towards the destination address as well as towards the source address. Considering the formula above, the estimation values are distributed based on the “hop distance” from the source/destination. In that way, shorter routes, initially, get a higher probability to be exploited. However, this situation can be changed during a packet transmission stage, since the shortest route is not always the optimal one in terms of packet loss ratio, delay, throughput, and so on. This network changes are being constantly monitored by the ACK messages feedback – the worse the link is, the lower selection probability it eventually gets.
 Here is a step-by-step example of the initial estimation values distribution, triggered from the RREQ broadcast, illustrated on the Fig.2:
@@ -113,9 +113,9 @@ The source node generates the RREQ towards the destination node and broadcasts i
 
 Therefore, nodes 2 and 5 receive the RREQ and update their route table with the initial estimation values, according to the Formula (1):
 
-Node 2: {DST_IPNODE_1 : {MACNODE_1 : 100.0}}
+Node 2: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_1</sub> : 100.0}}
 
-Node 5: {DST_IPNODE_1 : {MACNODE_1 : 100.0}}
+Node 5: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_1</sub> : 100.0}}
 
 **Step 2:**
 
@@ -127,23 +127,23 @@ When a duplicate RREQ (or RREP) is received by a node for whatever the reason, t
 
 Thus, only the nodes 3 and 6 update their route table, according to the Formula (1):
 
-Node 3: {DST_IPNODE_1 : {MACNODE_2 : 50.0}}
+Node 3: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_2</sub> : 50.0}}
 
-Node 6: {DST_IPNODE_1 : {MACNODE_2 : 50.0, MACNODE_5: 50.0}}
+Node 6: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_2</sub> : 50.0, MAC<sub>NODE_5</sub>: 50.0}}
 
 **Step 3:**
 
 Nodes 3 and 6 broadcast the RREQ further. The nodes 4 and 7 update their route table this time:
 
-Node 4: {DST_IPNODE_1 : {MACNODE_3 : 33.3}}
+Node 4: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_3</sub> : 33.3}}
 
-Node 7: {DST_IPNODE_1 : {MACNODE_3 : 33.3, MACNODE_6: 33.3}}
+Node 7: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_3</sub> : 33.3, MAC<sub>NODE_6</sub>: 33.3}}
 
 **Step 4:**
 
 Finally, the destination node 8 receives the RREQ from nodes 4 and 7, so it updates its routing information as:
 
-Node 8: {DST_IPNODE_1 : {MACNODE_4 : 25.0, MACNODE_7: 25.0}}
+Node 8: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_4</sub> : 25.0, MAC<sub>NODE_7</sub>: 25.0}}
 
 By completing the step 4, the RREQ broadcasting operation is finished. As a result, all the intermediate nodes, including the destination node, have obtained the corresponding routing information towards the source node IP address, by assigning the estimation values toward different neighbors.
 
@@ -151,25 +151,25 @@ In order to finish the path discovery procedure, a destination node should broad
 
 **Step 1:**
 
-Node 4: {DST_IPNODE_8 : {MACNODE_8 : 100.0}}
+Node 4: {DST_IP<sub>NODE_8</sub> : {MAC<sub>NODE_8</sub> : 100.0}}
 
-Node 7: {DST_IPNODE_8 : {MACNODE_8 : 100.0}}
+Node 7: {DST_IP<sub>NODE_8</sub> : {MAC<sub>NODE_8</sub> : 100.0}}
 
 **Step 2:**
 
-Node 3: {DST_IPNODE_8 : {MACNODE_4 : 50.0, MACNODE_7: 50.0}}
+Node 3: {DST_IP<sub>NODE_8</sub> : {MAC<sub>NODE_4</sub> : 50.0, MAC<sub>NODE_7</sub>: 50.0}}
 
-Node 6: {DST_IPNODE_8 : {MACNODE_7 : 50.0}}
+Node 6: {DST_IP<sub>NODE_8</sub> : {MAC<sub>NODE_7</sub> : 50.0}}
 
 **Step 3:**
 
-Node 2: {DST_IPNODE_8 : {MACNODE_3 : 33.3, MACNODE_6: 33.3}}
+Node 2: {DST_IP<sub>NODE_8</sub> : {MAC<sub>NODE_3</sub> : 33.3, MAC<sub>NODE_6</sub>: 33.3}}
 
-Node 5: {DST_IPNODE_8 : {MACNODE_6 : 33.3}}
+Node 5: {DST_IP<sub>NODE_8</sub> : {MAC<sub>NODE_6</sub> : 33.3}}
 
 **Step 4:**
 
-Node 8: {DST_IPNODE_8 : {MACNODE_2 : 25.0, MACNODE_5: 25.0}}
+Node 8: {DST_IP<sub>NODE_8</sub> : {MAC<sub>NODE_2</sub> : 25.0, MAC<sub>NODE_5</sub>: 25.0}}
 
 When the RREP reaches the source node, the path discovery procedure for this source-destination pair is finished. As a result, all intermediate nodes have obtained the routing information towards both source and destination nodes, so there is no need for future path discovery procedures aimed to this particular nodes as long as the network topology or wireless transmission conditions stay the same. Although, the network topology or the transmission conditions can dynamically change its properties during the data transmission, the RLRP should overcome such problems by dynamically adjusting the data routes, relying on the RL-like packet forwarding operation. This mechanism is explained in the next section.
 
@@ -181,17 +181,17 @@ When a node already has a route information to the given destination, or has jus
 
 Figure 4: A generic scheme of a Packet-ACK exchange
 
-Such an exchange scheme causes a situation, when each ACK message contributes to an additional network load caused by service messages transmission and negatively affects an overall network performance for the data packets, especially in wireless transmission environment with high contention for radio resources. In order to minimize a negative effect from too many ACK transmissions, an “ACK delay timeout (DACK)” value has been introduced. This parameter reduces a number of ACKs to a single one for any number of packets, received within the DACK interval. So, if the packet data rate increases, the number of ACKs stays constant.
+Such an exchange scheme causes a situation, when each ACK message contributes to an additional network load caused by service messages transmission and negatively affects an overall network performance for the data packets, especially in wireless transmission environment with high contention for radio resources. In order to minimize a negative effect from too many ACK transmissions, an “ACK delay timeout (D<sub>ACK</sub>)” value has been introduced. This parameter reduces a number of ACKs to a single one for any number of packets, received within the D<sub>ACK</sub> interval. So, if the packet data rate increases, the number of ACKs stays constant.
 
-From the logic of the sender node, it sends the first packet towards the destination and waits for the ACK message. The waiting time is called “ACK delay timeout (TACK)” and is calculated as:
+From the logic of the sender node, it sends the first packet towards the destination and waits for the ACK message. The waiting time is called “ACK delay timeout (T<sub>ACK</sub>)” and is calculated as:
 
-TACK = RTTe + DACK + eps									(2)
+T<sub>ACK</sub> = RTT<sub>e</sub> + D<sub>ACK</sub> + eps                                             (2)
 
 where:
 
-RTTe – expected Round Trip Time between sender and receiver;
+RTT<sub>e</sub> – expected Round Trip Time between sender and receiver;
 
-DACK – ACK delay timeout;
+D<sub>ACK</sub> – ACK delay timeout;
 
 eps – time correction value, which considers random delays occurring on L2 layer due to various reasons, such as: CSMA/CA timeouts, L2 ARQ retransmissions due to sporadic interference/collisions, and so on;
 
@@ -211,9 +211,9 @@ In the current implementation of the RLRP, the reward value generation is done i
 
 – when a node receives a packet from the sending node, it calculates its average estimation value towards the destination address of the received packet, as:
 
-reward = Qavg = sum(QDST_IP) / Nvalues 								(3)
+reward = Q<sub>avg</sub> = sum(Q<sub>DST_IP</sub>) / N<sub>values</sub>                                   (3)
 
-– the calculated average estimation value Qavg, then, is being assigned and sent back to the sender in the ACK message;
+Q<sub>avg</sub> – average estimation value, which is assigned and sent back to the sender in the ACK message;
 
 After receiving the ACK, the sender node, basically, gets a general information about “how good is this neighbor for such destination”, or “how good are the routes of this neighbor” towards the destination address. If the average estimation value is high, it means, that this neighbor is located closely to the destination, or it has many other good opportunities for forwarding the packet further. In contrast, if the average value is low, then either the neighbor is located farther from the destination, or it has too few forwarding opportunities for the given destination. In any case, the node, after receiving the ACK, updates its own route entry towards this neighbor with either high or low reward value.
 
