@@ -118,3 +118,28 @@ In the following tables, each RLRP header is described in more detail, containin
 
 _Important notice:_ Actual header size of **Hello Header** varies from 4 to 56 bytes, depending on the number of IPv4 and IPv6 addresses simultaneously assigned to a node's network interface.
 
+### Ack Header format
+
+|                  |                       |                                  |                                           |                                                   |
+|------------------|-----------------------|----------------------------------|-------------------------------------------|---------------------------------------------------|
+| __Field Name:__  | TYPE                  | ID                               | TX_COUNT                                  | MSG_HASH                                          |
+| __Size, bits:__  | 4                     | 20                               | 28                                        | 32                                                |
+| __Description:__ | Type ID of the header | Unique ID of the service message | Retransmission counter of the ACK message | ID of the data/service packet this ACK belongs to |
+
+### Reward Header format
+
+|                  |                       |                                  |                                                        |                                        |                                           |
+|------------------|-----------------------|----------------------------------|--------------------------------------------------------|----------------------------------------|-------------------------------------------|
+| __Field Name:__  | TYPE                  | ID                               | NEG_REWARD_FLAG                                        | REWARD_VALUE                           | MSG_HASH                                  |
+| __Size, bits:__  | 4                     | 20                               | 1                                                      | 7                                      | 32                                        |
+| __Description:__ | Type ID of the header | Unique ID of the service message | Check whether the reward value is negative or positive | Absolute value of the estimated reward | ID of the data packet this ACK belongs to |
+
+### Reliable Data Header format
+
+|                  |                       |                                     |                             |
+|------------------|-----------------------|-------------------------------------|-----------------------------|
+| __Field Name:__  | TYPE                  | ID                                  | HOP_COUNT                   |
+| __Size, bits:__  | 4                     | 20                                  | 8                           |
+| __Description:__ | Type ID of the header | Unique packet ID of the data packet | Current traversed hop count |
+
+
