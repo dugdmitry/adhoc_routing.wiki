@@ -3,7 +3,7 @@
 
 The RLRP, like any other protocol for ad hoc multi-hop routing, in general, is based on two operational modes – first mode is called “path (route) discovery” and is initiated if a node has no information about the route to the given destination whatsoever. This mode, as was mentioned earlier, can be implemented either in “reactive” or “proactive” way. The second operational mode can be called as “packet forwarding” mode, and this mode is initiated when a node does know the route to the given destination. In such “packet forwarding” mode, a node, basically, has to select the most optimal route to the destination from a given set of neighbors, i.e., to choose the most efficient “next hop neighbor” for the data packets with the same destination address.
 
-The RLRP employs “reactive” approach in the “path discovery” mode – a node broadcasts a Route Request (RREQ) message to the network, and the destination node, after having received the RREQ, answers with broadcasting a Route Reply (RREP) back to the source node. In that way, all the intermediate nodes which took part in RREQ/RREP message exchange, get the information about the paths to the source/destination nodes (see Fig.2).
+The RLRP employs “reactive” approach in the “path discovery” mode – a node broadcasts a Route Request (RREQ) message to the network, and the destination node, after having received the RREQ, answers with broadcasting a Route Reply (RREP) back to the source node. In that way, all the intermediate nodes which took part in RREQ/RREP message exchange, get the information about the paths to the source/destination nodes (see Fig.1).
 
 In the case if a node does know a path to destination, a “packet forwarding” mode is activated, and the node must choose a next-hop neighbor from the set of direct neighbors to forward the data packets to. This is the most crucial part in the task of data routing, since it defines how packets are being forwarded to destination, i.e., how good are links along the path, what is a packet loss probability along the path, and so on.
 
@@ -23,11 +23,11 @@ Path discovery and packet forwarding logic used in RLRP are described in more de
 
 Path discovery logic, used in RLRP, is based on “reactive” path discovery approach (see [Related Work](https://github.com/dugdmitry/adhoc_routing/wiki/Multi-hop-routing-principles-in-ad-hoc-networks) page), which is triggered when a node has no information about a route to destination, or such information has gone from the actual state (e.g., route expiry timeout has been reached). The node broadcasts a Route Request (RREQ) message to its direct neighbors, and the neighbors re-broadcast this RREQ further into the network. This broadcast technique is often called “flooding”, since the RREQ is basically being forwarded to every node in a network, until either the broadcast TTL (time-to-live) counter is reached, or a duplicate RREQ is received by a node which has already sent this RREQ previously. In such a way, every node in the network, which took part in the RREQ retransmission, update its own routing table with an actual information about the route towards the RREQ’s source address (to the address of the originating node).
 
-In a similar way, when a destination node eventually receives the RREQ, it broadcasts back a Route Reply (RREP) message through the network. In this case, again, all the intermediate nodes which take part in the RREP retransmission, update their route table with an actual information about the route to this destination node. Finally, when the originating (source) node receives the RREP, the entire network is already aware about the actual routes towards both the source node and the destination node. The path discovery procedure ends on this, and the corresponding “packet forwarding” phase can be initiated in order to transmit data packets from the upper application towards the destination address. This process is illustrated on Fig.2.
+In a similar way, when a destination node eventually receives the RREQ, it broadcasts back a Route Reply (RREP) message through the network. In this case, again, all the intermediate nodes which take part in the RREP retransmission, update their route table with an actual information about the route to this destination node. Finally, when the originating (source) node receives the RREP, the entire network is already aware about the actual routes towards both the source node and the destination node. The path discovery procedure ends on this, and the corresponding “packet forwarding” phase can be initiated in order to transmit data packets from the upper application towards the destination address. This process is illustrated on Fig.1.
 
 ![RREQ/RREP message broadcast](images/fig2.png)
 
-Figure 2: RREQ and RREP message broadcast from the source and the destination node, respectively
+Figure 1: RREQ and RREP message broadcast from the source and the destination node, respectively
 
 ## Packet forwarding logic
 
@@ -55,13 +55,13 @@ A – the available action (i.e., the lever number of the N-armed bandit);
 
 Q – current estimation value of this action;
 
-There are many “selection methods”, based on which, the action decision can be made. It can be a simple “greedy” method, which always selects an action with the maximal estimation value, or it could be some more sophisticated methods, based on some “spreading criteria” of the estimation values, such as Gibbs-Boltzmann distribution. Figure 3 shows a distribution of optimal selection ratio with e-greedy selection method over 1000 plays for 10-armed bandit, averaged by 2000 tasks.
+There are many “selection methods”, based on which, the action decision can be made. It can be a simple “greedy” method, which always selects an action with the maximal estimation value, or it could be some more sophisticated methods, based on some “spreading criteria” of the estimation values, such as Gibbs-Boltzmann distribution. Figure 2 shows a distribution of optimal selection ratio with e-greedy selection method over 1000 plays for 10-armed bandit, averaged by 2000 tasks.
 
 Nevertheless, the main logic of the Reinforcement Learning persists – there is an action which is being chosen from some sets of actions and there is a feedback in a form of reward on the chosen action, which modifies some selection criteria (estimation value) for this action in the future.
 
 ![e-greedy method performance](images/fig3_new.png)
 
-Figure 3: Average performance of e-greedy action-value methods on the 10-armed testbed. These data are averages over 2000 tasks
+Figure 2: Average performance of e-greedy action-value methods on the 10-armed testbed. These data are averages over 2000 tasks
 
 ## RL application to the routing task
 
@@ -105,7 +105,7 @@ Q<sub>n</sub> – estimation value for destination IP towards neighbor N;
 N<sub>hops</sub> – number of hops a RREQ or RREP message has traversed from the source and destination node, respectively.
 
 Thus, when the path discovery procedure ends, all the nodes, including the source and the destination, have the updated estimation values towards the destination address as well as towards the source address. Considering the formula above, the estimation values are distributed based on the “hop distance” from the source/destination. In that way, shorter routes, initially, get a higher probability to be exploited. However, this situation can be changed during a packet transmission stage, since the shortest route is not always the optimal one in terms of packet loss ratio, delay, throughput, and so on. This network changes are being constantly monitored by the ACK messages feedback – the worse the link is, the lower selection probability it eventually gets.
-Here is a step-by-step example of the initial estimation values distribution, triggered from the RREQ broadcast, illustrated on the Fig.2:
+Here is a step-by-step example of the initial estimation values distribution, triggered from the RREQ broadcast, illustrated on the Fig.1:
 
 **Step 1:**
 
@@ -121,7 +121,7 @@ Node 5: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_1</sub> : 100.0}}
 
 After receiving and processing the RREQ, the nodes 2 and 5 broadcast them to their direct neighbors – nodes 1, 3 and 6.
 
-It is important to notice, that, starting from this step, the nodes in the network can receive several identical RREQ messages, since their next neighbors will broadcast them back, as it’s shown on the step 2 on Fig.2, where node 1 receives back the same RREQ from nodes 2 and 5. The other reason of receiving multiple identical RREQs (or RREPs) is that some nodes could have the same direct neighbors, as shown at the same Fig.2 on the step 2, where nodes 2 and 5 have one mutual direct node – the node 6.
+It is important to notice, that, starting from this step, the nodes in the network can receive several identical RREQ messages, since their next neighbors will broadcast them back, as it’s shown on the step 2 on Fig.1, where node 1 receives back the same RREQ from nodes 2 and 5. The other reason of receiving multiple identical RREQs (or RREPs) is that some nodes could have the same direct neighbors, as shown at the same Fig.1 on the step 2, where nodes 2 and 5 have one mutual direct node – the node 6.
 
 When a duplicate RREQ (or RREP) is received by a node for whatever the reason, the node drops the message without processing and broadcasting it any further, so the network is prevented from infinite overflowing with broadcast service messages.
 
@@ -147,7 +147,7 @@ Node 8: {DST_IP<sub>NODE_1</sub> : {MAC<sub>NODE_4</sub> : 25.0, MAC<sub>NODE_7<
 
 By completing the step 4, the RREQ broadcasting operation is finished. As a result, all the intermediate nodes, including the destination node, have obtained the corresponding routing information towards the source node IP address, by assigning the estimation values toward different neighbors.
 
-In order to finish the path discovery procedure, a destination node should broadcast the RREP back to the source node. This operation is identical to the RREQ broadcast operation, but in this case, the nodes will get the route to the destination node. In short, the updates will be propagated as this (the right side of Fig.2):
+In order to finish the path discovery procedure, a destination node should broadcast the RREP back to the source node. This operation is identical to the RREQ broadcast operation, but in this case, the nodes will get the route to the destination node. In short, the updates will be propagated as this (the right side of Fig.1):
 
 **Step 1:**
 
@@ -175,11 +175,11 @@ When the RREP reaches the source node, the path discovery procedure for this sou
 
 ### Estimation values updates via ACK feedback
 
-When a node already has a route information to the given destination, or has just obtained it from the recent path discovery procedure, it should decide and select a next-hop node (from its list of direct neighbors) where a packet will be sent to. This decision, as it has been described earlier, depends on current estimation values (weights) of the direct neighbors towards the given destination. When a next-hop node is selected and the packet is sent to it, the sending node then waits for the corresponding ACK message, which contains meta-information about the received packet, and the reward value for choosing this neighbor. A general “packet-ACK” exchange process is shown on Fig.4.
+When a node already has a route information to the given destination, or has just obtained it from the recent path discovery procedure, it should decide and select a next-hop node (from its list of direct neighbors) where a packet will be sent to. This decision, as it has been described earlier, depends on current estimation values (weights) of the direct neighbors towards the given destination. When a next-hop node is selected and the packet is sent to it, the sending node then waits for the corresponding ACK message, which contains meta-information about the received packet, and the reward value for choosing this neighbor. A general “packet-ACK” exchange process is shown on Fig.3.
 
 ![Packet-ACK exchange](images/fig4.png)
 
-Figure 4: A generic scheme of a Packet-ACK exchange
+Figure 3: A generic scheme of a Packet-ACK exchange
 
 Such an exchange scheme causes a situation, when each ACK message contributes to an additional network load caused by service messages transmission and negatively affects an overall network performance for the data packets, especially in wireless transmission environment with high contention for radio resources. In order to minimize a negative effect from too many ACK transmissions, an “ACK delay timeout (D<sub>ACK</sub>)” value has been introduced. This parameter reduces a number of ACKs to a single one for any number of packets, received within the D<sub>ACK</sub> interval. So, if the packet data rate increases, the number of ACKs stays constant.
 
