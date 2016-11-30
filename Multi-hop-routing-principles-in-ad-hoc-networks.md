@@ -1,6 +1,9 @@
 
 In conventional wired networks, an issue of data routing is considered to be a mature field, where effective and reliable solutions exist, as well as dedicated hardware is placed in the network purely for this specific task (routers). However, due to unique properties of wireless ad hoc networks, such as dynamic topology, wireless transmission medium as well as energy consumption and computational constraints, the task of development of an effective multi-hop routing scheme becomes non-trivial.
 
+![Adhoc multihop network](images/header.png)
+
+
 In order to face with such challenges, the research community has developed a large number of routing algorithms for wireless ad hoc networks, which operate with different efficiency in specific networks.
 A major class of ad hoc network routing protocols is intended to minimize such main network attributes like control overhead, packet loss ratio, packet delay and energy consumption rate, while maximizing a network throughput [ [1] ](https://github.com/dugdmitry/adhoc_routing/wiki/References).
 
