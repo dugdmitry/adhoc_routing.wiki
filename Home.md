@@ -4,6 +4,9 @@ This wiki presents documentation and related information for **RLRP – Reinforc
 
 ![Adhoc multihop network](images/header.png)
 
+![test](images/header.png)
+
+
 The main idea of RLRP is to apply a Reinforcement Learning mechanism from Machine Learning theory to a problem of decision-making for further packet forwarding actions. The RLRP is based on dynamic calculation of some "estimation" value for the given packet destination address. Those values are being dynamically modified by means of so-called "reward mechanism", which represents some feedback values for the chosen "actions" - a packet forward events to the selected next-hop node. This routing protocol works on Linux-based machines with TCP/IP stack, and provides the routing functionality for any data packets with either IPv4 or IPv6 addressing.
 
 The protocol relies on Linux TCP/IP stack, since all the communication between the protocol’s instances is built upon Linux socket interfaces, in particular, on the raw sockets. However, it is independent from the upper layers (L4 and upper applications), as well as from the lower layers – L2 and L1. This makes the protocol independent from upcoming application traffic, as well as from an underlying link connectivity, which can be based, for example, on: 802.11 ad-hoc MAC, 802.15.4, PLC, RF interface, and so on, as long as one has necessary support from the Linux networking stack. In addition, since the protocol is written purely on `Python 2.7.x`, there must be a relevant python-interpreter available as well.
