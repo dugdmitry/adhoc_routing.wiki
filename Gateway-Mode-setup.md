@@ -14,7 +14,7 @@ The key point here is the way how the intermediate (local) nodes determine that 
 
    For example, if the destination IP is `10.0.0.111`, or `192.168.31.5`, or `172.16.0.5`, or `fd12:3456:789a:1::1`, or `fe80::fffe:4cff:5ea5:1` - they all will be marked as "local" ones - and the RLRP will try to find the nodes with such IPs **inside** the mesh network.
 
-
+   However, if the packet has public destination IP (e.g., ``8.8.8.8``), the RLRP will then try to forward this packet towards a gateway node.
 
 
 
