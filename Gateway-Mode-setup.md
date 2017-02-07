@@ -1,6 +1,21 @@
 This page will describe necessary steps in order to setup the gateway operational mode on the routing node. 
 
-Since version 0.2.0, the RLRP protocol supports a so-called "Gateway Mode" of operation, which means that now it is possible to forward the packets with a foreign (outside of the given address space) destination address towards the RLRP-gateways. The general concept is illustrated below.
+Since version `0.2.0`, the RLRP protocol supports a so-called "Gateway Mode" of operation, which means that now it is possible to forward the packets with a foreign (outside of the given address space) destination address towards the RLRP-gateways. The general concept is illustrated below.
 
 ![Gateway](images/gateway_concept.png)
+
+Essentially, the RLRP nodes, working in the Gateway Mode, are being assigned with additional "virtual" address `0.0.0.0`, which tells the other nodes to forward the packets with external destination towards them. Accordingly, in order to find this route, the intermediate (local) nodes initiate the similar Path Discovery procedure with RREQ/RREP broadcasts towards the nodes with `0.0.0.0` address. This procedure is absolutely the same as in the case with the local addresses.
+
+The key point here is the way how the intermediate (local) nodes determine that the packet indeed has the external destination address. In RLRP, there are three modes implemented for that - `local`, `public` and `disabled`. The corresponding option is called `GW_TYPE` and located in the `conf.py` file.
+
+* `local` mode:
+   
+   In this mode, before processing the incoming packet, the nodes check the destination address, and determine whether it has private or public format (see [RFC 3927](https://tools.ietf.org/html/rfc3927) and [RFC 6890](https://tools.ietf.org/html/rfc6890)).
+
+   For example, if the destination IP is `10.0.0.111`, or `192.168.31.5`, or `172.16.0.5`, or `fd12:3456:789a:1::1`, or `fe80::fffe:4cff:5ea5:1` - they all will be marked as "local" ones - and the RLRP will try to find the nodes with such IPs **inside** the mesh network.
+
+
+
+
+
 
