@@ -6,7 +6,7 @@ Since version `0.2.0`, the RLRP protocol supports a so-called "Gateway Mode" of 
 
 Essentially, the RLRP nodes, working in the Gateway Mode, are being assigned with additional "virtual" address `0.0.0.0`, which tells the other (local) nodes to forward the packets with external destination towards them. Accordingly, in order to find this route, the intermediate (local) nodes initiate the similar Path Discovery procedure with RREQ/RREP broadcasts towards the nodes with `0.0.0.0` address. This procedure is absolutely the same as in the case with the local addresses.
 
-The key point here is the way how the intermediate (local) nodes determine that the packet indeed has the external destination address. In RLRP, there are three modes implemented for that - `local`, `public` and `disabled`. The corresponding option is called `GW_TYPE` and located in the `conf.py` file.
+The key point here is the way how the intermediate (local) nodes determine that the packet indeed has the external destination address. In RLRP, there are three modes which do different logic for this - `local`, `public` and `disabled`. The corresponding option is called `GW_TYPE` and located in the `conf.py` file.
 
 * `local` mode:
    
