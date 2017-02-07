@@ -1,0 +1,1 @@
+This page will describe necessary steps in order to setup the gateway operational mode on the routing node.
