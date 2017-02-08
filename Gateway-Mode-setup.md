@@ -34,4 +34,25 @@ The key point here is the way how the intermediate (local) nodes determine that 
 
    This mode, basically, tells the network that ALL possible IP addresses can only be located inside the given network.
 
-# Gateway Mode setup
+# Setup steps
+
+Firstly, before making necessary changes in the conf.py configuration file, nodes which will be working in the Gateway Mode should be checked, that they have the second network interface, pointing to the WAN.
+
+Secondly, all the gateway nodes must have NAT (Network Address Translation) mechanism available. In case of Linux, an `iptables` utility is recommended to be installed and used.
+
+In third, the gateway nodes must enable the IP Forwarding. This is done by Linux native tools, by triggering `ip_forward` flag, located in `/proc/sys/net/ipv4/ip_forward` (for forwarding IPv4 packets).
+
+## Gateway setup
+
+* In `conf.py`, set the `GW_MODE` flag to `True`
+* Set the `GW_TYPE` value accordingly. See the description above
+* Make sure, the the default route in Linux kernel table is pointing towards the outside network
+* Setup NAT, using `iptables`:
+
+   `iptables --table nat --append POSTROUTING --out-interface interface_name -j MASQUERADE`
+
+* Restart the routing daemon:
+
+   `service adhocd restart`
+
+
