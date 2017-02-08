@@ -16,6 +16,14 @@ The key point here is the way how the intermediate (local) nodes determine that 
 
    However, if the packet has public destination IP (e.g., ``8.8.8.8``), the RLRP will then detect it and will forward this packet towards a gateway node.
 
+* `public` mode:
 
+   In this mode, the nodes determine if the packet has external destination address by using the information from the Path Discovery procedure. If the Path Discovery procedure fails to find a route for the given destination address, then the node assumes that this destination is located outside the local mesh network and, hence, forwards it to the nearest gateway.
 
+   If a node works in `public` mode, then it can be assigned with any type of IP address, without any division on private or public subnets. This means, that the mesh network initially assumes that ANY formats of IP addresses can be used inside the RLRP mesh network, however, if a node fails to find a route towards the RLRP node with the given IP, then such packets are forwarded to the gateway nodes.
 
+* `disabled` mode:
+
+   If disabled mode is activated, then nodes in the RLRP mesh network make no assumption about gateway nodes, and will always try to find a route towards any destination IP only within the mesh network.
+
+   This mode, basically, tells the network that ALL possible IP addresses can only be located inside the given network.
