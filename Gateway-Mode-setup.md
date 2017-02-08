@@ -33,3 +33,5 @@ The key point here is the way how the intermediate (local) nodes determine that 
    If disabled mode is activated, then nodes in the RLRP mesh network make no assumption about gateway nodes, and will always try to find a route towards any destination IP only within the mesh network.
 
    This mode, basically, tells the network that ALL possible IP addresses can only be located inside the given network.
+
+# Gateway Mode setup
