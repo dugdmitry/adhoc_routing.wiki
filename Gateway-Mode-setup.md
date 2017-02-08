@@ -55,4 +55,14 @@ In third, the gateway nodes must enable the IP Forwarding. This is done by Linux
 
    `service adhocd restart`
 
+## Local Node setup
+
+* Set the `GW_TYPE` value accordingly. See the description above
+* Set the default route in Linux kernel table towards the `adhoc0` interface of the node, e.g.:
+
+   `route add default gw ip_address_of_adhoc0_interface`
+
+* Restart the routing daemon:
+
+   `service adhocd restart`
 
