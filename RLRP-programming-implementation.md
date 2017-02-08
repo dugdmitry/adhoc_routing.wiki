@@ -110,11 +110,11 @@ In the following tables, each RLRP header is described in more detail, containin
 
 ### Hello Header format
 
-|                  |                       |                                           |                                           |                               |                          |                             |                             |                             |
-|------------------|-----------------------|-------------------------------------------|-------------------------------------------|-------------------------------|--------------------------|-----------------------------|-----------------------------|-----------------------------|
-| __Field Name:__  | TYPE                  | IPV4_COUNT                                | IPV6_COUNT                                | TX_COUNT                      | IPV4_ADDRESS             | IPV6_ADDRESS_1              | IPV6_ADDRESS_2              | IPV6_ADDRESS_3              |
-| __Size, bits:__  | 4                     | 1                                         | 2                                         | 25                            | 32                       | 128                         | 128                         | 128                         |
-| __Description:__ | Type ID of the header | Number of assigned IPv4 addresses (1 max) | Number of assigned IPv6 addresses (3 max) | Number of frame re-broadcasts | IPv4 address (if exists) | IPv6 address #1 (if exists) | IPv6 address #2 (if exists) | IPv6 address #3 (if exists) |
+|                  |                       |                                           |                                           |                               |                                           |                          |                             |                             |                             |
+|------------------|-----------------------|-------------------------------------------|-------------------------------------------|-------------------------------|-------------------------------------------|--------------------------|-----------------------------|-----------------------------|-----------------------------|
+| __Field Name:__  | TYPE                  | IPV4_COUNT                                | IPV6_COUNT                                | TX_COUNT                      | GW_MODE                                   | IPV4_ADDRESS             | IPV6_ADDRESS_1              | IPV6_ADDRESS_2              | IPV6_ADDRESS_3              |
+| __Size, bits:__  | 4                     | 1                                         | 2                                         | 24                            | 1                                         | 32                       | 128                         | 128                         | 128                         |
+| __Description:__ | Type ID of the header | Number of assigned IPv4 addresses (1 max) | Number of assigned IPv6 addresses (3 max) | Number of frame re-broadcasts | Indicates if a node works in Gateway Mode | IPv4 address (if exists) | IPv6 address #1 (if exists) | IPv6 address #2 (if exists) | IPv6 address #3 (if exists) |
 
 _Important notice:_ Actual header size of **Hello Header** varies from 4 to 56 bytes, depending on the number of IPv4 and IPv6 addresses simultaneously assigned to a node's network interface.
 
